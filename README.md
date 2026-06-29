@@ -1,60 +1,111 @@
-🎯 Real-Time Face Detection System
+# Face Detection OpenCV
 
-A real-time face detection system built with Python and OpenCV using Haar Cascade classifier.
+Face Detection OpenCV is a real-time webcam face detection and recognition project built with Python and OpenCV. It includes a general Haar Cascade face detector and a personalized LBPH recognition workflow.
 
-✨ Features
+## Highlights
 
+- Real-time face detection from webcam input.
+- Haar Cascade based face localization.
+- Styled bounding boxes, timestamp overlay, FPS display, and capture counter.
+- Automatic face capture with cooldown.
+- Manual screenshot support.
+- Optional beep alert when a face appears.
+- Face sample collection for a personalized recognition model.
+- LBPH-based recognition to distinguish the trained user's face from unknown faces.
 
+## Tech Stack
 
-🎥 Real-time face detection via webcam
+| Area | Tools |
+| --- | --- |
+| Language | Python |
+| Computer vision | OpenCV |
+| Detection | Haar Cascade |
+| Recognition | LBPH Face Recognizer |
+| Utilities | threading, datetime, local file output |
 
-🟢 Fancy corner-style bounding boxes
+## Project Structure
 
-📸 Auto-capture images when face is detected (with cooldown)
+```text
+face-detection-opencv/
+├── face_detection.py      # General real-time face detection
+├── collect_faces.py       # Collect user face samples
+├── train_and_detect.py    # Train and run personalized recognition
+├── my_face_model.yml      # Trained LBPH model
+├── captured_faces/        # Saved detection captures
+└── my_face_data/          # Training face samples
+```
 
-🔔 Sound alert when a new face appears
+## Getting Started
 
-🕐 Live timestamp on screen
+### Prerequisites
 
-📊 HUD showing FPS, face count, and total captures
+- Python 3.9+
+- Webcam access
 
-⌨️ Keyboard controls
+### Installation
 
-
-
-🖥️ Demo
-
-
-
-Camera opens → face detected → green box appears → auto-saved to captured\_faces/ folder
-
-
-
-🛠️ Tech Stack
-
-ToolPurposePython 3.xCore languageOpenCVCamera feed, detection, drawingHaar CascadeFace detection modelthreadingNon-blocking beep sound
-
-📦 Installation
-
-bashgit clone https://github.com/rs9313399-dot/face-detection-opencv.git
-
+```bash
+git clone https://github.com/rs9313399-dot/face-detection-opencv.git
 cd face-detection-opencv
+python -m venv .venv
+.venv\Scripts\activate
+pip install opencv-contrib-python numpy
+```
 
-pip install opencv-python
+For macOS/Linux:
 
-python face\_detection.py
+```bash
+source .venv/bin/activate
+```
 
-⌨️ Controls
+## Usage
 
-KeyActionQQuitSManual screenshotBToggle beep sound
+### Run general face detection
 
-📁 Output
+```bash
+python face_detection.py
+```
 
-Captured images are saved in captured\_faces/ folder with timestamped filenames like:
+### Collect face samples
 
-face\_20260411\_153045\_0001.jpg
+```bash
+python collect_faces.py
+```
 
-👨‍💻 Author
+### Train and run personalized recognition
 
-rs9313399-dot — B.Tech CS Student
+```bash
+python train_and_detect.py
+```
+
+## Controls
+
+| Key | Action |
+| --- | --- |
+| `Q` | Quit |
+| `S` | Save a manual screenshot |
+| `B` | Toggle beep sound in the detection script |
+| `R` | Retrain the recognition model in the recognition script |
+
+## Output
+
+Captured frames are saved in:
+
+```text
+captured_faces/
+```
+
+Training samples are stored in:
+
+```text
+my_face_data/
+```
+
+## Privacy Note
+
+This repository currently contains generated face images and a trained model. Treat them as private biometric data when sharing or deploying the project.
+
+## Author
+
+Built by [Ratnesh Singh](https://github.com/rs9313399-dot).
 
